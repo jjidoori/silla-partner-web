@@ -1,0 +1,569 @@
+{
+  "updatedAt": "2026-12-14 09:20 KST",
+  "partners": [
+    {
+      "id": "p1",
+      "name": "모두의 타로",
+      "code": "MODU",
+      "keywords": [
+        "모두의 타로",
+        "모두의타로",
+        "모타"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p2",
+      "name": "타로보는 은하",
+      "code": "EUNHA",
+      "keywords": [
+        "타로보는 은하",
+        "타로보는은하",
+        "은하타로",
+        "타로은하"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p3",
+      "name": "달빛타로",
+      "code": "MOON",
+      "keywords": [
+        "달빛타로",
+        "달빛 타로",
+        "MOONLIGHT"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p4",
+      "name": "묘월당 공식",
+      "code": "MYOWOL",
+      "keywords": [
+        "묘월당",
+        "신라의속삭임"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    }
+  ],
+  "orders": [
+    {
+      "id": "20261214-001",
+      "date": "2026-12-14 08:21",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로 / 문 앞 배송",
+      "partnerCode": "MODU",
+      "status": "shipping",
+      "amount": 3000
+    },
+    {
+      "id": "20261213-042",
+      "date": "2026-12-13 19:40",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로 문앞에 놔주세요",
+      "partnerCode": "MODU",
+      "status": "shipping",
+      "amount": 3000
+    },
+    {
+      "id": "20261213-018",
+      "date": "2026-12-13 14:15",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "[모두의 타로] 부재시 경비실",
+      "partnerCode": "MODU",
+      "status": "shipping",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-089",
+      "date": "2026-12-12 21:05",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로 구독자입니다 감사해요",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-054",
+      "date": "2026-12-12 16:30",
+      "platform": "자사몰",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-102",
+      "date": "2026-12-11 22:10",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-041",
+      "date": "2026-12-11 15:45",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-098",
+      "date": "2026-12-10 20:30",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로/배송전연락",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-033",
+      "date": "2026-12-10 13:12",
+      "platform": "자사몰",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261209-077",
+      "date": "2026-12-09 18:22",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로 이벤트",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261209-012",
+      "date": "2026-12-09 11:05",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261208-110",
+      "date": "2026-12-08 22:50",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261208-065",
+      "date": "2026-12-08 17:15",
+      "platform": "자사몰",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261207-094",
+      "date": "2026-12-07 21:04",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261207-040",
+      "date": "2026-12-07 14:40",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261206-081",
+      "date": "2026-12-06 19:35",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261206-022",
+      "date": "2026-12-06 12:10",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의 타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261205-099",
+      "date": "2026-12-05 20:18",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "모두의타로",
+      "partnerCode": "MODU",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261214-200",
+      "date": "2026-12-14 15:10",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "shipping",
+      "amount": 5000
+    },
+    {
+      "id": "20261214-201",
+      "date": "2026-12-14 15:11",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "shipping",
+      "amount": 5000
+    },
+    {
+      "id": "20261214-202",
+      "date": "2026-12-14 15:12",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "shipping",
+      "amount": 5000
+    },
+    {
+      "id": "20261213-203",
+      "date": "2026-12-13 15:13",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "shipping",
+      "amount": 5000
+    },
+    {
+      "id": "20261213-204",
+      "date": "2026-12-13 15:14",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "shipping",
+      "amount": 5000
+    },
+    {
+      "id": "20261213-205",
+      "date": "2026-12-13 15:15",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-206",
+      "date": "2026-12-12 15:16",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-207",
+      "date": "2026-12-12 15:17",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-208",
+      "date": "2026-12-12 15:18",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-209",
+      "date": "2026-12-11 15:19",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-210",
+      "date": "2026-12-11 15:20",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-211",
+      "date": "2026-12-11 15:21",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-212",
+      "date": "2026-12-10 15:22",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-213",
+      "date": "2026-12-10 15:23",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-214",
+      "date": "2026-12-10 15:24",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261209-215",
+      "date": "2026-12-09 15:25",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261209-216",
+      "date": "2026-12-09 15:26",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261209-217",
+      "date": "2026-12-09 15:27",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261208-218",
+      "date": "2026-12-08 15:28",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261208-219",
+      "date": "2026-12-08 15:29",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261208-220",
+      "date": "2026-12-08 15:30",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 5000
+    },
+    {
+      "id": "20261207-221",
+      "date": "2026-12-07 15:31",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 5000
+    },
+    {
+      "id": "20261207-222",
+      "date": "2026-12-07 15:32",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 5000
+    },
+    {
+      "id": "20261207-223",
+      "date": "2026-12-07 15:33",
+      "platform": "쿠팡",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "은하타로 보고 주문",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 5000
+    },
+    {
+      "id": "20261206-224",
+      "date": "2026-12-06 15:34",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "타로보는 은하",
+      "partnerCode": "EUNHA",
+      "status": "confirmed",
+      "amount": 5000
+    },
+    {
+      "id": "20261213-300",
+      "date": "2026-12-13 17:20",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "shipping",
+      "amount": 3000
+    },
+    {
+      "id": "20261213-301",
+      "date": "2026-12-13 17:21",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "shipping",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-302",
+      "date": "2026-12-12 17:22",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261212-303",
+      "date": "2026-12-12 17:23",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-304",
+      "date": "2026-12-11 17:24",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261211-305",
+      "date": "2026-12-11 17:25",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-306",
+      "date": "2026-12-10 17:26",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "confirmed",
+      "amount": 3000
+    },
+    {
+      "id": "20261210-307",
+      "date": "2026-12-10 17:27",
+      "platform": "스마트스토어",
+      "item": "기본세트 (풀세트 업)",
+      "memo": "달빛타로 구독자",
+      "partnerCode": "MOON",
+      "status": "confirmed",
+      "amount": 3000
+    }
+  ]
+}
