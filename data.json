@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 09:20 KST",
+  "updatedAt": "2026-12-21 20:11 KST",
   "partners": [
     {
       "id": "p1",
@@ -45,6 +45,20 @@
       "keywords": [
         "묘월당",
         "신라의속삭임"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p5",
+      "name": "타로 리더 백화",
+      "code": "TAROBAEKHWA",
+      "keywords": [
+        "타로리더백화",
+        "타로 리더 백화",
+        "백화",
+        "백화님"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
