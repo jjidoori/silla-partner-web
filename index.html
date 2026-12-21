@@ -242,9 +242,14 @@
     }
     .stat-cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-bottom: 18px;
+    }
+    @media (max-width: 620px) {
+      .stat-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     .mini-stat-card {
       background: var(--surface-sub);
@@ -260,6 +265,12 @@
       font-size: 18px;
       font-weight: 800;
       font-family: var(--font-mono);
+    }
+    .mini-stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
     }
     .progress-box {
       background: var(--navy-bg);
@@ -353,6 +364,45 @@
     }
     .status-confirmed { background: var(--green-bg); color: var(--green); }
     .status-shipping { background: var(--navy-bg); color: var(--navy); }
+    .status-paid { background: var(--gold-light); color: var(--gold); border: 1px solid var(--gold); }
+    .qty-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--navy-bg);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .amount-split {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+    }
+    .table-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: -6px 0 12px;
+    }
+    .table-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .table-summary strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
     footer {
       max-width: 760px;
       margin: 40px auto 0;
@@ -406,40 +456,48 @@
               인증된 파트너 코드: <strong id="partnerCode" style="color:var(--text); font-family:var(--font-mono);">JJIDOOL</strong>
             </div>
           </div>
-          <div class="tier-badge" id="partnerTier">스탠다드 파트너 (건당 3,000원)</div>
+          <div class="tier-badge" id="partnerTier">스탠다드 파트너 (세트당 3,000원)</div>
         </div>
 
         <div class="payout-hero">
-          <div class="payout-hero-label">이번 달 정산 예정 금액 (누적 미정산액)</div>
+          <div class="payout-hero-label">이번 달 정산 예정 금액 (미지급액)</div>
           <div class="payout-hero-amount" id="unpaidAmount">54,000원</div>
-          <div class="payout-hero-sub">정산 지급일: 매월 10일 (공휴일 익영업일 지급, 3.3% 원천징수 전 금액)</div>
+          <div class="payout-hero-sub" id="payoutBreakdown">누적 정산 총액 54,000원 중 기지급 완료 0원 제외 · 정산 지급일: 매월 10일 (공휴일 익영업일 지급, 3.3% 원천징수 전 금액)</div>
         </div>
 
         <div class="stat-cards-grid">
           <div class="mini-stat-card">
-            <div class="mini-stat-k">누적 판매 건수</div>
-            <div class="mini-stat-v" id="totalSalesCount">18건</div>
+            <div class="mini-stat-k">누적 판매 세트</div>
+            <div class="mini-stat-v" id="totalSalesCount">18세트</div>
+            <div class="mini-stat-sub" id="totalSalesSub">총 18건 주문</div>
           </div>
           <div class="mini-stat-card">
             <div class="mini-stat-k">구매확정 완료</div>
-            <div class="mini-stat-v" id="confirmedCount" style="color:var(--green);">15건</div>
+            <div class="mini-stat-v" id="confirmedCount" style="color:var(--green);">15세트</div>
+            <div class="mini-stat-sub" id="confirmedSub">지급완료 0세트 포함</div>
           </div>
           <div class="mini-stat-card">
             <div class="mini-stat-k">누적 정산 총액</div>
             <div class="mini-stat-v" id="totalSettledAmount">54,000원</div>
+            <div class="mini-stat-sub">미지급 + 기지급 합계</div>
+          </div>
+          <div class="mini-stat-card">
+            <div class="mini-stat-k">기지급 완료 금액</div>
+            <div class="mini-stat-v" id="paidAmount">0원</div>
+            <div class="mini-stat-sub" id="paidSetsSub">지급완료 0세트</div>
           </div>
         </div>
 
         <div class="progress-box">
           <div class="progress-header">
-            <span>VIP 등급 승급 진행률 (건당 5,000원 상향)</span>
-            <span id="tierProgressLabel">18 / 20건 (90%)</span>
+            <span id="tierProgressTitle">VIP 구간 진행률 (20세트 돌파 시 세트당 5,000원 상향)</span>
+            <span id="tierProgressLabel">18 / 20세트 (90%)</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="tierProgressBar" style="width: 90%;"></div>
           </div>
-          <div class="progress-info">
-            누적 20건 돌파 시 다음 정산부터 <strong>세트당 수수료가 5,000원</strong>으로 자동 상향 조정됩니다.
+          <div class="progress-info" id="tierProgressInfo">
+            누적 20세트 돌파 시 21번째 세트부터 <strong>세트당 수수료가 5,000원</strong>으로 자동 상향 조정됩니다. (1~20세트 세트당 3,000원, 경계를 넘는 주문은 구간 분할 계산)
           </div>
         </div>
       </div>
@@ -455,6 +513,7 @@
 
       <div class="table-card">
         <h3>내 채널 상세 판매 내역</h3>
+        <p class="table-note" id="tableNote">주문별 정산금액은 누적 세트 구간(1~20세트 세트당 3,000원 / 21세트째부터 세트당 5,000원)으로 계산되며, 금액이 직접 지정된 주문은 그 금액을 우선합니다. 상태가 '지급완료'인 주문은 미지급액에서 제외됩니다. 2세트 이상 주문은 상품명 옆에 수량이 표시됩니다.</p>
         <div class="order-table-wrap">
           <table>
             <thead>
@@ -471,6 +530,7 @@
             <tbody id="orderTableBody"></tbody>
           </table>
         </div>
+        <div class="table-summary" id="tableSummary"></div>
       </div>
     </div>
 
@@ -485,6 +545,107 @@
 
   <script>
     let appData = null;
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getOrderQty(o) {
+      const n = Number(o && o.qty);
+      return Number.isFinite(n) && n > 0 ? n : 1;
+    }
+
+    function hasExplicitAmount(o) {
+      if (!o || o.amount === undefined || o.amount === null || o.amount === "") return false;
+      return Number.isFinite(Number(o.amount));
+    }
+
+    function sortOrdersByDate(orders, ascending) {
+      return orders
+        .map((o, idx) => ({ o, idx }))
+        .sort((a, b) => {
+          const da = String(a.o.date || "");
+          const db = String(b.o.date || "");
+          if (da < db) return ascending ? -1 : 1;
+          if (da > db) return ascending ? 1 : -1;
+          return a.idx - b.idx;
+        })
+        .map(x => x.o);
+    }
+
+    // 누적 세트 수량 기준 구간제 정산
+    // 1~vipThreshold세트: rateStandard / vipThreshold+1세트째부터: rateVip
+    // 주문에 amount가 명시되면 그 금액을 우선하고, 없으면 구간별 금액을 계산한다.
+    function calculatePartnerSettlement(partner, partnerOrders) {
+      const threshold = Number(partner.vipThreshold) > 0 ? Number(partner.vipThreshold) : 20;
+      const rateStandard = Number(partner.rateStandard) || 0;
+      const rateVip = Number(partner.rateVip) || 0;
+
+      const chronoOrders = sortOrdersByDate(partnerOrders, true);
+      const details = new Map();
+
+      let cumulativeSets = 0;
+      let totalSets = 0;
+      let confirmedSets = 0;
+      let paidSets = 0;
+      let totalSettledAmount = 0;
+      let paidAmount = 0;
+      let unpaidAmount = 0;
+
+      chronoOrders.forEach(o => {
+        const qty = getOrderQty(o);
+        const startSets = cumulativeSets;
+        const standardSets = Math.max(0, Math.min(qty, threshold - startSets));
+        const vipSets = Math.max(0, qty - standardSets);
+        const tierAmount = standardSets * rateStandard + vipSets * rateVip;
+        const usedExplicit = hasExplicitAmount(o);
+        const amount = usedExplicit ? Number(o.amount) : tierAmount;
+        const isPaid = o.status === "paid";
+
+        cumulativeSets += qty;
+        totalSets += qty;
+        totalSettledAmount += amount;
+        if (isPaid) {
+          paidAmount += amount;
+          paidSets += qty;
+        } else {
+          unpaidAmount += amount;
+        }
+        if (o.status === "confirmed" || isPaid) confirmedSets += qty;
+
+        details.set(o, {
+          qty,
+          startSets,
+          endSets: cumulativeSets,
+          standardSets,
+          vipSets,
+          tierAmount,
+          amount,
+          usedExplicit,
+          isPaid
+        });
+      });
+
+      return {
+        threshold,
+        rateStandard,
+        rateVip,
+        details,
+        totalOrders: partnerOrders.length,
+        totalSets,
+        confirmedSets,
+        paidSets,
+        totalSettledAmount,
+        paidAmount,
+        unpaidAmount,
+        isVip: totalSets >= threshold
+      };
+    }
 
     async function init() {
       try {
@@ -507,6 +668,12 @@
       document.getElementById("loginCard").style.display = "block";
       document.getElementById("dashboardView").style.display = "none";
     }
+
+    const ORDER_STATUS_META = {
+      confirmed: { cls: "status-confirmed", text: "구매확정" },
+      paid: { cls: "status-paid", text: "지급완료" },
+      shipping: { cls: "status-shipping", text: "배송중" }
+    };
 
     function renderPrivateDashboard(query) {
       if (!appData || !appData.partners) return;
@@ -531,54 +698,76 @@
       document.getElementById("partnerCode").innerText = partner.code;
 
       const partnerOrders = appData.orders.filter(o => o.partnerCode === partner.code);
-      const totalCount = partnerOrders.length;
-      const confirmedCount = partnerOrders.filter(o => o.status === "confirmed").length;
+      const settlement = calculatePartnerSettlement(partner, partnerOrders);
+      const { threshold, rateStandard, rateVip } = settlement;
+      const fmt = n => Number(n).toLocaleString();
 
-      const isVip = totalCount >= partner.vipThreshold;
-      const currentRate = isVip ? partner.rateVip : partner.rateStandard;
       const tierBadge = document.getElementById("partnerTier");
-      if (isVip) {
-        tierBadge.innerText = `VIP 파트너 (건당 ${partner.rateVip.toLocaleString()}원)`;
+      if (settlement.isVip) {
+        tierBadge.innerText = `VIP 파트너 (${threshold + 1}세트째부터 세트당 ${fmt(rateVip)}원)`;
         tierBadge.style.background = "var(--gold)";
         tierBadge.style.color = "#fff";
       } else {
-        tierBadge.innerText = `스탠다드 파트너 (건당 ${partner.rateStandard.toLocaleString()}원)`;
+        tierBadge.innerText = `스탠다드 파트너 (세트당 ${fmt(rateStandard)}원)`;
         tierBadge.style.background = "var(--gold-light)";
         tierBadge.style.color = "var(--gold)";
       }
 
-      const progressPercent = Math.min(100, Math.round((totalCount / partner.vipThreshold) * 100));
+      const progressPercent = Math.min(100, Math.round((settlement.totalSets / threshold) * 100));
+      document.getElementById("tierProgressTitle").innerText = `VIP 구간 진행률 (${threshold}세트 돌파 시 세트당 ${fmt(rateVip)}원 상향)`;
       document.getElementById("tierProgressBar").style.width = progressPercent + "%";
-      document.getElementById("tierProgressLabel").innerText = `${totalCount} / ${partner.vipThreshold}건 (${progressPercent}%)`;
+      document.getElementById("tierProgressLabel").innerText = `${settlement.totalSets} / ${threshold}세트 (${progressPercent}%)`;
+      document.getElementById("tierProgressInfo").innerHTML =
+        `누적 ${threshold}세트 돌파 시 ${threshold + 1}번째 세트부터 <strong>세트당 수수료가 ${fmt(rateVip)}원</strong>으로 자동 상향 조정됩니다. (1~${threshold}세트 세트당 ${fmt(rateStandard)}원, 경계를 넘는 주문은 구간 분할 계산)`;
 
-      const totalPayout = partnerOrders.reduce((sum, o) => sum + (o.amount || currentRate), 0);
-      document.getElementById("totalSalesCount").innerText = `${totalCount}건`;
-      document.getElementById("confirmedCount").innerText = `${confirmedCount}건`;
-      document.getElementById("totalSettledAmount").innerText = `${totalPayout.toLocaleString()}원`;
-      document.getElementById("unpaidAmount").innerText = `${totalPayout.toLocaleString()}원`;
+      document.getElementById("unpaidAmount").innerText = `${fmt(settlement.unpaidAmount)}원`;
+      document.getElementById("payoutBreakdown").innerText =
+        `누적 정산 총액 ${fmt(settlement.totalSettledAmount)}원 중 기지급 완료 ${fmt(settlement.paidAmount)}원 제외 · 정산 지급일: 매월 10일 (공휴일 익영업일 지급, 3.3% 원천징수 전 금액)`;
+
+      document.getElementById("totalSalesCount").innerText = `${settlement.totalSets}세트`;
+      document.getElementById("totalSalesSub").innerText = `총 ${settlement.totalOrders}건 주문`;
+      document.getElementById("confirmedCount").innerText = `${settlement.confirmedSets}세트`;
+      document.getElementById("confirmedSub").innerText = `지급완료 ${settlement.paidSets}세트 포함`;
+      document.getElementById("totalSettledAmount").innerText = `${fmt(settlement.totalSettledAmount)}원`;
+      document.getElementById("paidAmount").innerText = `${fmt(settlement.paidAmount)}원`;
+      document.getElementById("paidSetsSub").innerText = `지급완료 ${settlement.paidSets}세트`;
+
+      document.getElementById("tableNote").innerText =
+        `주문별 정산금액은 누적 세트 구간(1~${threshold}세트 세트당 ${fmt(rateStandard)}원 / ${threshold + 1}세트째부터 세트당 ${fmt(rateVip)}원)으로 계산되며, 금액이 직접 지정된 주문은 그 금액을 우선합니다. 상태가 '지급완료'인 주문은 미지급액에서 제외됩니다. 2세트 이상 주문은 상품명 옆에 수량이 표시됩니다.`;
 
       const tbody = document.getElementById("orderTableBody");
       tbody.innerHTML = "";
       if (partnerOrders.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">아직 정산 내역이 없습니다.</td></tr>`;
+        document.getElementById("tableSummary").innerHTML = "";
         return;
       }
 
-      partnerOrders.forEach(o => {
+      const displayOrders = sortOrdersByDate(partnerOrders, false);
+      displayOrders.forEach(o => {
+        const d = settlement.details.get(o);
+        const meta = ORDER_STATUS_META[o.status] || ORDER_STATUS_META.shipping;
+        const qtyBadge = d.qty > 1 ? ` <span class="qty-badge">${d.qty}세트</span>` : "";
+        const splitNote = !d.usedExplicit && d.standardSets > 0 && d.vipSets > 0
+          ? `<div class="amount-split">${fmt(rateStandard)}원×${d.standardSets} + ${fmt(rateVip)}원×${d.vipSets}</div>`
+          : "";
         const tr = document.createElement("tr");
-        const statusClass = o.status === "confirmed" ? "status-confirmed" : "status-shipping";
-        const statusText = o.status === "confirmed" ? "구매확정" : "배송중";
         tr.innerHTML = `
-          <td style="font-family:var(--font-mono); font-size:12px;">${o.date}</td>
-          <td style="font-family:var(--font-mono); font-size:12px;">${o.id}</td>
-          <td><strong>${o.platform}</strong></td>
-          <td>${o.item}</td>
-          <td><code style="background:var(--surface-sub); padding:2px 6px; border-radius:4px; font-size:11.5px;">${o.memo}</code></td>
-          <td style="font-weight:700; font-family:var(--font-mono); color:var(--gold);">${(o.amount || currentRate).toLocaleString()}원</td>
-          <td><span class="status-pill ${statusClass}">${statusText}</span></td>
+          <td style="font-family:var(--font-mono); font-size:12px;">${escapeHtml(o.date)}</td>
+          <td style="font-family:var(--font-mono); font-size:12px;">${escapeHtml(o.id)}</td>
+          <td><strong>${escapeHtml(o.platform)}</strong></td>
+          <td>${escapeHtml(o.item)}${qtyBadge}</td>
+          <td><code style="background:var(--surface-sub); padding:2px 6px; border-radius:4px; font-size:11.5px;">${escapeHtml(o.memo)}</code></td>
+          <td style="font-weight:700; font-family:var(--font-mono); color:var(--gold);">${fmt(d.amount)}원${splitNote}</td>
+          <td><span class="status-pill ${meta.cls}">${meta.text}</span></td>
         `;
         tbody.appendChild(tr);
       });
+
+      document.getElementById("tableSummary").innerHTML =
+        `<span>미지급(정산 예정) <strong>${fmt(settlement.unpaidAmount)}원</strong></span>` +
+        `<span>기지급 완료 <strong>${fmt(settlement.paidAmount)}원</strong></span>` +
+        `<span>누적 정산 총액 <strong>${fmt(settlement.totalSettledAmount)}원</strong></span>`;
     }
 
     document.getElementById("btnLogin").addEventListener("click", () => {
