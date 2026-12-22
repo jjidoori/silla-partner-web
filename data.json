@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 11:56 KST",
+  "updatedAt": "2026-12-22 12:31 KST",
   "partners": [
     {
       "id": "p1",
@@ -100,6 +100,20 @@
         "태왕타로",
         "태왕",
         "TAEWANG"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p9",
+      "name": "해나타로",
+      "code": "HEANA_TAROT",
+      "keywords": [
+        "해나타로",
+        "해나",
+        "heana_tarot",
+        "HEANA_TAROT"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,

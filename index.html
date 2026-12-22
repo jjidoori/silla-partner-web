@@ -677,11 +677,12 @@
 
     function renderPrivateDashboard(query) {
       if (!appData || !appData.partners) return;
-      const clean = String(query).replace(/[\s_\-\.]/g, "").toLowerCase();
+      const normalize = v => String(v).replace(/[\s_\-\.]/g, "").toLowerCase();
+      const clean = normalize(query);
       const partner = appData.partners.find(p => {
-        if (p.code.toLowerCase() === clean) return true;
-        if (p.name.replace(/\s+/g, "").toLowerCase() === clean) return true;
-        if (p.keywords && p.keywords.some(k => k.replace(/\s+/g, "").toLowerCase() === clean)) return true;
+        if (normalize(p.code) === clean) return true;
+        if (normalize(p.name) === clean) return true;
+        if (p.keywords && p.keywords.some(k => normalize(k) === clean)) return true;
         return false;
       });
 
