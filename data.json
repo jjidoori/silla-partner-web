@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 12:43 KST",
+  "updatedAt": "2026-12-22 13:47 KST",
   "partners": [
     {
       "id": "p1",
@@ -154,6 +154,20 @@
         "라딘타로",
         "라딘",
         "RADIN"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p13",
+      "name": "혜명타로",
+      "code": "HYEMYEONG",
+      "keywords": [
+        "혜명타로",
+        "혜명",
+        "hyemyeong",
+        "HYEMYEONG"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
