@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 13:51 KST",
+  "updatedAt": "2026-12-22 14:07 KST",
   "partners": [
     {
       "id": "p1",
@@ -183,6 +183,21 @@
         "personal",
         "personaltarot",
         "PERSONAL"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p15",
+      "name": "애랑타로",
+      "code": "AERANG",
+      "keywords": [
+        "애랑타로",
+        "애랑",
+        "aerang",
+        "aerangtarot",
+        "AERANG"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
