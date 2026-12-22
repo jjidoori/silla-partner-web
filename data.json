@@ -233,6 +233,38 @@
       "rateStandard": 3000,
       "rateVip": 5000,
       "vipThreshold": 20
+    },
+    {
+      "id": "p18",
+      "name": "세이타로 Say Tarot",
+      "code": "SAYTAROT",
+      "keywords": [
+        "세이타로",
+        "세이타로 Say Tarot",
+        "Say Tarot",
+        "saytarot",
+        "SAYTAROT",
+        "세이"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p19",
+      "name": "모두의 타로",
+      "code": "MODU",
+      "keywords": [
+        "모두의타로",
+        "모두의 타로",
+        "모두타로",
+        "modu",
+        "MODU",
+        "modutarot"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
     }
   ],
   "orders": [
