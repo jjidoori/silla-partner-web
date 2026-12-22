@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 14:42 KST",
+  "updatedAt": "2026-12-22 14:52 KST",
   "partners": [
     {
       "id": "p1",
@@ -213,6 +213,22 @@
         "deeptaro",
         "deep",
         "DEEPTARO"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p17",
+      "name": "타로 지랭",
+      "code": "JIRANG",
+      "keywords": [
+        "타로지랭",
+        "타로 지랭",
+        "지랭",
+        "jirang",
+        "tarojirang",
+        "JIRANG"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
