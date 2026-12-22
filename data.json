@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 18:40 KST",
+  "updatedAt": "2026-12-22 20:51 KST",
   "partners": [
     {
       "id": "p1",
@@ -303,6 +303,21 @@
         "주은이네 타로",
         "happy27",
         "HAPPY27"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p23",
+      "name": "김무온타로",
+      "code": "MUON",
+      "keywords": [
+        "김무온타로",
+        "김무온 타로",
+        "김무온",
+        "muon",
+        "MUON"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
