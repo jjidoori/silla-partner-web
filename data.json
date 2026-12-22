@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 12:33 KST",
+  "updatedAt": "2026-12-22 12:34 KST",
   "partners": [
     {
       "id": "p1",
@@ -128,6 +128,19 @@
         "팩트사이다 타로",
         "팩트사이다",
         "FACT"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p11",
+      "name": "다온타로",
+      "code": "DAON",
+      "keywords": [
+        "다온타로",
+        "다온",
+        "DAON"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
