@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 14:52 KST",
+  "updatedAt": "2026-12-22 18:17 KST",
   "partners": [
     {
       "id": "p1",
@@ -276,6 +276,19 @@
         "awon",
         "AWON",
         "awontarot"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p21",
+      "name": "영타로",
+      "code": "YOUNG",
+      "keywords": [
+        "영타로",
+        "young",
+        "YOUNG"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
