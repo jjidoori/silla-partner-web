@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 10:25 KST",
+  "updatedAt": "2026-12-22 11:56 KST",
   "partners": [
     {
       "id": "p1",
@@ -87,6 +87,19 @@
         "러버스타로",
         "러버스",
         "LOVERSTAROT"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p8",
+      "name": "태왕타로",
+      "code": "TAEWANG",
+      "keywords": [
+        "태왕타로",
+        "태왕",
+        "TAEWANG"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
