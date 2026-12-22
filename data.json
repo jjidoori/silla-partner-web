@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 12:34 KST",
+  "updatedAt": "2026-12-22 12:43 KST",
   "partners": [
     {
       "id": "p1",
@@ -141,6 +141,19 @@
         "다온타로",
         "다온",
         "DAON"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p12",
+      "name": "라딘타로",
+      "code": "RADIN",
+      "keywords": [
+        "라딘타로",
+        "라딘",
+        "RADIN"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
