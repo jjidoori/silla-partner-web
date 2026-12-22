@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 12:31 KST",
+  "updatedAt": "2026-12-22 12:33 KST",
   "partners": [
     {
       "id": "p1",
@@ -114,6 +114,20 @@
         "해나",
         "heana_tarot",
         "HEANA_TAROT"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p10",
+      "name": "팩트사이다 타로",
+      "code": "FACT",
+      "keywords": [
+        "팩트사이다타로",
+        "팩트사이다 타로",
+        "팩트사이다",
+        "FACT"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
