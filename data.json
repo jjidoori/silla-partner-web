@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 18:17 KST",
+  "updatedAt": "2026-12-22 18:40 KST",
   "partners": [
     {
       "id": "p1",
@@ -289,6 +289,20 @@
         "영타로",
         "young",
         "YOUNG"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p22",
+      "name": "주은이네타로",
+      "code": "HAPPY27",
+      "keywords": [
+        "주은이네타로",
+        "주은이네 타로",
+        "happy27",
+        "HAPPY27"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
