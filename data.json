@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 13:47 KST",
+  "updatedAt": "2026-12-22 13:51 KST",
   "partners": [
     {
       "id": "p1",
@@ -168,6 +168,21 @@
         "혜명",
         "hyemyeong",
         "HYEMYEONG"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p14",
+      "name": "퍼스널타로",
+      "code": "PERSONAL",
+      "keywords": [
+        "퍼스널타로",
+        "퍼스널",
+        "personal",
+        "personaltarot",
+        "PERSONAL"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
