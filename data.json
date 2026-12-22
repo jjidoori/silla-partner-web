@@ -265,6 +265,21 @@
       "rateStandard": 3000,
       "rateVip": 5000,
       "vipThreshold": 20
+    },
+    {
+      "id": "p20",
+      "name": "아원타로",
+      "code": "AWON",
+      "keywords": [
+        "아원타로",
+        "아원",
+        "awon",
+        "AWON",
+        "awontarot"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
     }
   ],
   "orders": [
