@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 14:07 KST",
+  "updatedAt": "2026-12-22 14:42 KST",
   "partners": [
     {
       "id": "p1",
@@ -198,6 +198,21 @@
         "aerang",
         "aerangtarot",
         "AERANG"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p16",
+      "name": "딥타로",
+      "code": "DEEPTARO",
+      "keywords": [
+        "딥타로",
+        "딥",
+        "deeptaro",
+        "deep",
+        "DEEPTARO"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
