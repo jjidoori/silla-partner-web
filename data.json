@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21 20:11 KST",
+  "updatedAt": "2026-12-22 10:25 KST",
   "partners": [
     {
       "id": "p1",
@@ -59,6 +59,34 @@
         "타로 리더 백화",
         "백화",
         "백화님"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p6",
+      "name": "키요타로",
+      "code": "KIYO",
+      "keywords": [
+        "키요타로",
+        "키요",
+        "키요(淸)타로",
+        "Kiyo Tarot",
+        "KIYO"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p7",
+      "name": "러버스타로",
+      "code": "LOVERSTAROT",
+      "keywords": [
+        "러버스타로",
+        "러버스",
+        "LOVERSTAROT"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
