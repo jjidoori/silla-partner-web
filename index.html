@@ -23,6 +23,8 @@
       --radius-md: 14px;
       --radius-lg: 20px;
       --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --tab-active-bg: #152238;
+      --tab-active-fg: #ffffff;
       --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
     }
     @media (prefers-color-scheme: dark) {
@@ -42,6 +44,8 @@
         --green: #48bb78;
         --green-bg: #142e20;
         --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        --tab-active-bg: #d9ac59;
+        --tab-active-fg: #1a1a1c;
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -403,6 +407,352 @@
       color: var(--text);
       font-family: var(--font-mono);
     }
+    /* ===== DASHBOARD TABS ===== */
+    .dash-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .dash-tab {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .dash-tab:hover { color: var(--text); }
+    .dash-tab.active {
+      background: var(--tab-active-bg);
+      color: var(--tab-active-fg);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+    .dash-tab:focus-visible,
+    .seg-btn:focus-visible,
+    .btn-copy:focus-visible,
+    .btn-contract:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+    .tab-panel { display: flex; flex-direction: column; gap: 16px; }
+    .tab-panel[hidden] { display: none; }
+
+    /* ===== TREND CHART ===== */
+    .chart-card h3 { margin-bottom: 2px; }
+    .chart-summary { font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+    .chart-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--tab-active-bg); color: var(--tab-active-fg); }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .legend-item { display: inline-flex; align-items: flex-start; gap: 5px; }
+    .legend-item i { display: inline-block; flex: 0 0 auto; margin-top: 4px; font-style: normal; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--navy); opacity: 0.85; }
+    .legend-line { width: 16px; height: 0; border-top: 2.5px solid var(--gold); border-radius: 2px; }
+    .legend-dash { width: 16px; height: 0; border-top: 2px dashed var(--green); }
+    .chart-wrap { position: relative; width: 100%; }
+    .chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-svg text { font-family: 'Pretendard', -apple-system, sans-serif; }
+    .chart-axis-text, .chart-bar-label, .chart-x-label { font-family: var(--font-mono); }
+    .chart-grid { stroke: var(--border); stroke-width: 1; }
+    .chart-baseline { stroke: var(--text-muted); stroke-opacity: 0.45; stroke-width: 1; }
+    .chart-axis-text { fill: var(--text-muted); font-size: 9.5px; }
+    .chart-axis-text.right { fill: var(--gold); }
+    .chart-axis-caption { fill: var(--text-muted); font-size: 9px; font-weight: 600; }
+    .chart-axis-caption.right { fill: var(--gold); }
+    .chart-bar { transition: opacity 0.12s ease; }
+    .chart-col:hover .chart-bar, .chart-col.is-active .chart-bar { opacity: 0.8; }
+    .chart-bar-label { fill: var(--text); font-size: 9.5px; font-weight: 700; pointer-events: none; }
+    .chart-line { fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    .chart-line-dot { fill: var(--gold); stroke: var(--surface); stroke-width: 1.3; }
+    .chart-vip-line { stroke: var(--green); stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .chart-vip-label { fill: var(--green); font-size: 9.5px; font-weight: 700; }
+    .chart-x-label { fill: var(--text-sub); font-size: 9.5px; }
+    .chart-hit { cursor: pointer; }
+    .chart-tooltip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 5;
+      min-width: 150px;
+      max-width: 232px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 11.5px;
+      line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease;
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+    }
+    .chart-tooltip.show { opacity: 1; visibility: visible; }
+    .chart-tooltip .tt-title {
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(127, 127, 127, 0.35);
+      white-space: nowrap;
+    }
+    .chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; white-space: nowrap; }
+    .chart-tooltip .tt-row span { opacity: 0.72; }
+    .chart-tooltip .tt-row strong { font-family: var(--font-mono); font-weight: 700; }
+    .chart-tooltip .tt-note { margin-top: 4px; font-size: 10.5px; opacity: 0.82; white-space: normal; }
+    .chart-foot { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); line-height: 1.55; }
+    .chart-empty { text-align: center; padding: 4px 2px 2px; }
+    .chart-empty-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto 10px; }
+    .chart-empty-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; margin-bottom: 6px; word-break: keep-all; }
+    .chart-empty-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.65; max-width: 430px; margin: 0 auto; word-break: keep-all; }
+    .chart-empty-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .chart-ghost-bar { fill: var(--navy); opacity: 0.16; }
+    .chart-ghost-line { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 5; opacity: 0.55; stroke-linecap: round; }
+    .chart-ghost-dot { fill: var(--gold); opacity: 0.55; }
+
+    /* ===== CONTRACT TAB ===== */
+    .contract-hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .contract-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #152238, #b38234);
+    }
+    .contract-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .contract-hero h3 { font-size: 19px; font-weight: 800; line-height: 1.35; margin-bottom: 6px; word-break: keep-all; }
+    .contract-hero-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.65; margin-bottom: 14px; word-break: keep-all; }
+    .contract-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-contract {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn-contract:active { transform: scale(0.98); }
+    .btn-contract-primary {
+      background: var(--tab-active-bg);
+      color: var(--tab-active-fg);
+      flex: 0 1 auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .btn-contract-ghost {
+      background: var(--surface-sub);
+      color: var(--text);
+      border-color: var(--border);
+      flex: 0 1 auto;
+    }
+    .contract-file-meta { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); line-height: 1.55; word-break: keep-all; }
+    .contract-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .contract-fact { background: var(--surface-sub); border-radius: 12px; padding: 10px 12px; }
+    .contract-fact .k { font-size: 11px; color: var(--text-sub); margin-bottom: 2px; }
+    .contract-fact .v { font-size: 12.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+    .contract-intro {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      background: var(--surface-sub);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      line-height: 1.7;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .contract-article {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      margin-top: 10px;
+      background: var(--surface);
+    }
+    .contract-article-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .article-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .contract-article-head h4 { font-size: 14px; font-weight: 800; word-break: keep-all; }
+    .contract-article p {
+      font-size: 12.8px;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-top: 6px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .contract-article p:first-of-type { margin-top: 0; }
+    .contract-tail-note { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); }
+    .consent-grid { display: flex; flex-direction: column; gap: 8px; }
+    .consent-row { background: var(--surface-sub); border-radius: 10px; padding: 10px 12px; }
+    .consent-row .k { font-size: 11.5px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+    .consent-row .v { font-size: 12.5px; color: var(--text-sub); line-height: 1.65; word-break: keep-all; }
+    .consent-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .consent-checks span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px dashed var(--border);
+      color: var(--text-sub);
+      background: var(--surface);
+    }
+    .doc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .doc-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--surface-sub);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .doc-num {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--tab-active-bg);
+      color: var(--tab-active-fg);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .doc-item strong { font-weight: 800; }
+    .copy-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-sub); }
+    .copy-box + .copy-box { margin-top: 10px; }
+    .copy-label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+    .copy-row { display: flex; flex-direction: column; gap: 8px; }
+    .copy-text {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text);
+      user-select: all;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .copy-text.mono { font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; word-break: break-all; }
+    .btn-copy {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 36px;
+      min-width: 84px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-copy:hover { border-color: var(--border-focus); }
+    .btn-copy.copied { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .contract-footnote { text-align: center; font-size: 11.5px; color: var(--text-muted); line-height: 1.6; padding: 0 6px; word-break: keep-all; }
+    @media (max-width: 480px) {
+      .contract-hero h3 { font-size: 17.5px; }
+      .btn-contract-primary, .btn-contract-ghost { flex: 1 1 100%; }
+    }
+
     footer {
       max-width: 760px;
       margin: 40px auto 0;
@@ -448,6 +798,12 @@
 
     <!-- PRIVATE DASHBOARD -->
     <div class="dashboard-view" id="dashboardView" style="display:none;">
+      <nav class="dash-tabs" role="tablist" aria-label="파트너 센터 메뉴">
+        <button type="button" class="dash-tab active" id="tabBtnSettlement" data-tab="settlement" role="tab" aria-selected="true" aria-controls="panelSettlement">📊 정산 현황</button>
+        <button type="button" class="dash-tab" id="tabBtnContract" data-tab="contract" role="tab" aria-selected="false" aria-controls="panelContract" tabindex="-1">📄 계약서</button>
+      </nav>
+
+      <div class="tab-panel" id="panelSettlement" role="tabpanel" aria-labelledby="tabBtnSettlement">
       <div class="partner-overview-card">
         <div class="partner-meta-row">
           <div class="partner-title-box">
@@ -502,6 +858,56 @@
         </div>
       </div>
 
+      <!-- TREND CHART CARD -->
+      <div class="table-card chart-card" id="trendCard">
+        <div class="chart-head">
+          <div>
+            <h3>📈 판매 추이</h3>
+            <p class="chart-summary" id="trendSummary"></p>
+          </div>
+        </div>
+        <div class="chart-controls" id="chartControls">
+          <div class="seg-group" role="group" aria-label="기간 선택">
+            <button type="button" class="seg-btn active" data-period="daily" aria-pressed="true">일별</button>
+            <button type="button" class="seg-btn" data-period="monthly" aria-pressed="false">월별</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="지표 선택">
+            <button type="button" class="seg-btn active" data-metric="sets" aria-pressed="true">판매 세트수</button>
+            <button type="button" class="seg-btn" data-metric="amount" aria-pressed="false">정산 수익(원)</button>
+          </div>
+        </div>
+        <div class="chart-legend" id="chartLegend"></div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg class="chart-svg" id="trendChart" role="img" aria-label="판매 추이 그래프"></svg>
+          <div class="chart-tooltip" id="chartTooltip" aria-hidden="true"></div>
+        </div>
+        <div class="chart-empty" id="chartEmpty" hidden>
+          <svg class="chart-empty-svg" viewBox="0 0 320 150" role="img" aria-label="판매 추이 그래프 목표 미리보기">
+            <line x1="16" y1="30" x2="304" y2="30" class="chart-vip-line" />
+            <text x="300" y="23" text-anchor="end" class="chart-vip-label">VIP 20세트 목표선</text>
+            <line x1="16" y1="124" x2="304" y2="124" class="chart-grid" />
+            <rect x="40" y="100" width="18" height="24" rx="4" class="chart-ghost-bar" />
+            <rect x="80" y="88" width="18" height="36" rx="4" class="chart-ghost-bar" />
+            <rect x="120" y="96" width="18" height="28" rx="4" class="chart-ghost-bar" />
+            <rect x="160" y="76" width="18" height="48" rx="4" class="chart-ghost-bar" />
+            <rect x="200" y="84" width="18" height="40" rx="4" class="chart-ghost-bar" />
+            <rect x="240" y="64" width="18" height="60" rx="4" class="chart-ghost-bar" />
+            <path d="M49 108 L89 92 L129 96 L169 70 L209 76 L249 50" class="chart-ghost-line" />
+            <circle cx="49" cy="108" r="2.6" class="chart-ghost-dot" />
+            <circle cx="89" cy="92" r="2.6" class="chart-ghost-dot" />
+            <circle cx="129" cy="96" r="2.6" class="chart-ghost-dot" />
+            <circle cx="169" cy="70" r="2.6" class="chart-ghost-dot" />
+            <circle cx="209" cy="76" r="2.6" class="chart-ghost-dot" />
+            <circle cx="249" cy="50" r="2.6" class="chart-ghost-dot" />
+            <text x="160" y="143" text-anchor="middle" class="chart-x-label">첫 주문을 기다리는 중 ✦</text>
+          </svg>
+          <div class="chart-empty-title">첫 주문이 들어오면 여기에 나만의 판매 추이 그래프가 그려집니다!</div>
+          <div class="chart-empty-desc">채널에서 첫 구매가 일어나면 일별·월별 <strong>판매 세트수</strong>와 <strong>정산 수익</strong> 추이를 한눈에 확인하실 수 있습니다.</div>
+          <div class="chart-empty-pill" id="emptyGoalPill">🎯 VIP 목표: 누적 20세트 돌파 → 21세트째부터 세트당 5,000원</div>
+        </div>
+        <p class="chart-foot" id="chartFoot"></p>
+      </div>
+
       <div class="benefit-card">
         <h3>🎁 파트너 구독자 전용 혜택 안내</h3>
         <ul class="benefit-list">
@@ -531,6 +937,158 @@
           </table>
         </div>
         <div class="table-summary" id="tableSummary"></div>
+      </div>
+      </div><!-- /panelSettlement -->
+
+      <!-- CONTRACT TAB PANEL -->
+      <div class="tab-panel" id="panelContract" role="tabpanel" aria-labelledby="tabBtnContract" hidden>
+
+        <div class="contract-hero">
+          <span class="contract-kicker">📄 최종본 · 2026.12</span>
+          <h3>《신라의 속삭임》 파트너 제휴 계약서</h3>
+          <p class="contract-hero-desc">제품 협찬 및 판매 성과형 제휴 마케팅 계약 · 카드 57장 · 218쪽 해설서 · 자석 하드케이스<br>PDF 원본을 내려받아 서명·날인 후 회신해 주세요.</p>
+          <div class="contract-actions">
+            <a class="btn-contract btn-contract-primary" href="./contract/silla_partner_contract.pdf" download="신라의_속삭임_파트너_제휴계약서.pdf">📥 계약서 PDF 다운로드</a>
+            <a class="btn-contract btn-contract-ghost" href="./contract/silla_partner_contract.pdf" target="_blank" rel="noopener">↗ 새 창에서 열기</a>
+          </div>
+          <div class="contract-file-meta">파일: 신라의_속삭임_파트너_제휴계약서.pdf (PDF · 2쪽 · 약 241KB) · 갑(甲) 묘월당 대표 최지혜 · 사업자등록번호 560-15-02580</div>
+        </div>
+
+        <div class="table-card">
+          <h3>⚡ 계약 핵심 요약</h3>
+          <div class="contract-facts">
+            <div class="contract-fact"><div class="k">정산 수수료</div><div class="v">1~20세트 세트당 3,000원<br>21세트째부터 세트당 5,000원</div></div>
+            <div class="contract-fact"><div class="k">정산 지급일</div><div class="v">매월 말일 마감 후 익월 10일<br>(공휴일은 익영업일)</div></div>
+            <div class="contract-fact"><div class="k">콘텐츠 게시</div><div class="v">제품 수령 후 2주 이내 롱폼 1편<br>최소 6개월 이상 공개 유지</div></div>
+            <div class="contract-fact"><div class="k">제품 지원</div><div class="v">본품 풀세트 1세트 무상 제공<br>배송비 갑 부담 · 반납 의무 없음</div></div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <h3>📜 계약서 본문 (제1조 ~ 제11조)</h3>
+  <p class="contract-intro">묘월당(이하 “갑”)과 《신라의 속삭임》 파트너 크리에이터(이하 “을”)는 서로 대등한 독립 계약자의 지위에서 다음과 같이 파트너 제휴 마케팅 계약(이하 “본 계약”)을 체결한다.</p>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제1조</span><h4>목적 및 정의</h4></div>
+    <p>① 본 계약은 갑이 기획·제작한 한국형 오라클 카드 《신라의 속삭임》(이하 “제품”)을 을의 채널을 통해 소개하고, 판매 성과에 따라 수수료를 정산하는 파트너 제휴의 조건을 정하는 것을 목적으로 한다.</p>
+    <p>② “파트너 코드”란 갑이 을에게 발급하는 고유 코드를, “구매확정 건”이란 배송메모에 을의 채널명 또는 파트너 코드가 기재되고 자사몰에서 구매확정된 주문을 말한다. 다만 제6조 제5항에 따라 인정되는 주문을 포함한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제2조</span><h4>독립적 제휴 관계</h4></div>
+    <p>① 본 계약은 갑의 제품 홍보 및 판매 촉진을 위한 제품 협찬 및 판매 성과형 제휴 마케팅 계약이며, 양 당사자는 상호 대등한 독립 계약자로서 고용관계가 성립하지 않는다.</p>
+    <p>② 을은 자신의 채널·장비·재량에 따라 콘텐츠를 기획·제작·게시하며, 제작 시간·장소·방법은 을이 정하고 갑은 이를 지정하거나 지휘·감독하지 않는다. 다만 을은 제4조에 따라 제품 수령 후 2주 이내에 일반 롱폼 영상 1편을 게시하고 최소 6개월 이상 공개 상태를 유지한다.</p>
+    <p>③ 을은 본 계약 외에 다른 활동을 자유롭게 할 수 있으며, 본 계약으로 특정 활동을 제한받지 않는다.</p>
+    <p>④ 갑은 을에게 기본급·고정급·최소 보장 수수료를 지급하지 아니하며, 수수료는 판매 성과에 따른 제휴 수수료만을 제6조에 따라 지급한다.</p>
+    <p>⑤ 을은 본 계약의 체결 및 이행이 을이 제3자와 체결한 계약에 위반되지 않음을 확인한다.</p>
+    <p>⑥ 수수료에 관한 세무는 관련 법령에 따르며, 갑은 제8조에 따른 원천징수 등 필요한 절차를 이행한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제3조</span><h4>제품 지원</h4></div>
+    <p>① 갑은 을에게 본품 풀세트(카드 57장, 218쪽 정·역방향 해설서, 자석 하드케이스) 1세트를 무상으로 제공하고, 배송비는 전액 갑이 부담한다.</p>
+    <p>② 갑은 을이 회신한 배송 정보를 확인한 후 제품을 발송하고 운송장 정보를 을에게 안내한다.</p>
+    <p>③ 지원된 제품은 계약 종료 후에도 반납 의무가 없으며, 갑은 제품의 반환을 요청하지 않는다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제4조</span><h4>콘텐츠 게시</h4></div>
+    <p>① 을은 제품 수령 후 2주 이내에 《신라의 속삭임》을 실제로 사용한 리딩 영상 1편(이하 “필수 리딩 영상”)을 자신의 채널에 게시한다. 필수 리딩 영상은 일반 롱폼 영상(10분 이상 권장) 기준으로 하며, 라이브(다시보기)나 숏폼 영상은 필수 영상 외 추가 활용으로 자유롭게 진행할 수 있다. 《신라의 속삭임》 단독 리딩 또는 기존 타로 덱의 보조 오라클 카드 활용 모두 인정한다.</p>
+    <p>② 필수 리딩 영상은 업로드 후 최소 6개월 이상 공개 상태를 유지하며, 이를 비공개로 전환하거나 삭제하지 않는다. 다만 정당한 사유로 부득이한 경우 사전에 갑과 협의한다. 을은 영상 설명란(또는 고정댓글)에 안내한 공식 구매 링크와 파트너 코드도 같은 기간 유지한다.</p>
+    <p>③ 을은 영상 설명란(또는 고정댓글)에 자사몰 링크(https://www.myowoldang.com/shop_view/?idx=36)와 채널 파트너 코드를 안내한다.</p>
+    <p>④ 구독자 혜택(제7조)은 자사몰 구매 시 배송메모에 채널명(파트너 코드)을 남긴 고객에게 제공되며, 을은 이를 콘텐츠에서 안내할 수 있다.</p>
+    <p>⑤ 콘텐츠의 기획·제작·표현 방식은 을이 자유롭게 정하며, 갑은 별도의 제작 가이드라인을 두거나 완성된 콘텐츠의 사전 승인·수정을 요구하지 않는다. 다만 을은 제품을 본래 용도에 맞게 소개하고 사실과 다른 내용을 표시하지 않는다.</p>
+    <p>⑥ 을은 공정거래위원회 지침에 따라 제품 무상 제공 및 수수료 지급 등 경제적 이해관계가 있음을 콘텐츠 내(영상 또는 설명란·고정댓글)에 소비자가 쉽게 인식할 수 있도록 표시하며, 유튜브 유료 프로모션 표시 기능의 사용을 권장한다. (예: “본 영상은 묘월당으로부터 《신라의 속삭임》 제품을 무상 제공받았으며, 제휴 코드를 통한 구매 시 판매 수수료를 지급받습니다.”)</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제5조</span><h4>기한 내 미게시 시 조치</h4></div>
+    <p>① 을이 천재지변, 질병, 채널 정책에 따른 게시 제한, 배송 지연 등 정당한 사유 없이 제4조의 기한 내에 영상을 게시하지 않은 경우, 갑은 이메일·메시지 등으로 이행을 요청할 수 있다.</p>
+    <p>② 갑의 이행 요청 후 7일 이내에도 정당한 사유 없이 게시되지 않은 경우, 갑은 본 계약을 해지할 수 있다.</p>
+    <p>③ 정당한 사유가 있는 경우 을은 사유와 예상 게시 일정을 알리고 갑과 게시 기한을 협의할 수 있으며, 갑은 합리적인 범위에서 기한을 연장한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제6조</span><h4>정산 수수료</h4></div>
+    <p>① 갑은 제5항에 따라 집계된 구매확정 건을 기준으로 누적 20세트까지는 세트당 3,000원, 21세트째부터는 세트당 5,000원의 수수료를 을에게 지급하며, 수수료는 누적 세트 수에 따라 자동 상향된다. 수수료는 부가가치세를 포함한 금액으로 한다.</p>
+    <p>② 누적 세트 수는 본 계약 기간 중 제5항에 따라 인정된 구매확정 세트 수를 합산하되, 하나의 주문이 20세트 경계를 넘는 경우에는 구간을 나누어 계산한다. (예: 누적 19세트 이후 3세트 구매확정 시 → 20세트째 1세트 3,000원, 21~22세트째 2세트 5,000원)</p>
+    <p>③ 정산은 매월 말일 마감 후 익월 10일 지급하며, 지급일이 공휴일(토·일요일 포함)이면 익영업일에 지급한다.</p>
+    <p>④ 갑은 을에게 파트너 전용 정산 관리 페이지의 보안 링크(https://jjidoori.github.io/silla-partner-web/?p=고유코드)를 제공하며, 을은 이 페이지에서 누적 판매 건수, 구간별 정산 단가, 미정산(지급 예정) 및 지급 완료 내역을 수시로 확인할 수 있다. 을은 해당 링크를 제3자에게 무단 공유하지 않는다.</p>
+    <p>⑤ 구매확정 건은 원칙적으로 구매 시 배송메모에 을의 채널명 또는 파트너 코드가 기재된 건을 기준으로 집계하되, 오타·한글 채널명 등으로 을의 채널임이 명확히 식별되는 건은 인정한다. 배송메모가 누락된 경우에도 구매자가 자사몰 문의 등으로 을의 채널을 밝히거나, 을이 주문번호·주문자명을 전달하여 해당 월 정산 마감 전까지 확인된 건은 정산에 반영한다.</p>
+    <p>⑥ 수수료는 을이 제출한 정산 계좌로 이체한다. 구매확정 전에 취소·반품·환불된 주문은 정산에서 제외하며, 정산금 지급 이후 환불·반품이 확정된 건은 차기 정산금에서 상계(차감) 처리한다. 차기 정산금이 없거나 부족한 경우, 을은 갑의 반환 요청일로부터 14일 이내에 해당 수수료를 반환한다.</p>
+    <p>⑦ 을 본인 또는 지인의 반복적인 대리·허위 주문, 반복 주문·취소, 타 파트너 코드 무단 사용 등 비정상 거래(어뷰징)가 확인된 경우, 갑은 해당 건을 정산에서 제외할 수 있다.</p>
+    <p>⑧ 을은 월별 정산 내역을 확인한 후 7일 이내에 누락·오류에 대해 이의를 제기할 수 있으며, 확인된 오류는 해당 정산 또는 차기 정산에 반영한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제7조</span><h4>구독자 전용 혜택</h4></div>
+    <p>① 자사몰에서 《신라의 속삭임》(정가 63,000원, 회원가 59,000원)을 구매한 고객이 배송메모에 을의 채널명(파트너 코드)을 입력하면, 갑은 그 고객에게 ⓐ 타로부적 배경화면(3종) + 타로저널(PDF) 16P 무상 자동 발송, ⓑ 《신라의 속삭임》 아크릴 책갈피(5,000원 상당) 증정의 혜택을 제공한다.</p>
+    <p>② 구독자 혜택은 판매 상황에 따라 변경될 수 있으며, 변경 시 갑은 을에게 미리 안내한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제8조</span><h4>세무 및 정산 서류</h4></div>
+    <p>① 개인(비사업자): 수수료의 원천징수 및 지급명세서 제출은 관련 세법에 따른다. 갑은 수수료를 소득세법상 사업소득으로 하여 3.3%(소득세 3% + 지방소득세 0.3%)를 원천징수한 후 지급하며, 원천세 신고·지급명세서 제출을 위해 을로부터 성명, 주민등록번호, 정산 계좌 통장사본을 제출받는다.</p>
+    <p>② 사업자(개인사업자·법인사업자): 갑은 3.3%를 공제하지 않고 전액을 지급한다. 을은 사업자등록증 사본과 통장사본을 제출하고, 갑의 요청에 따라 세금계산서 또는 현금영수증(지출증빙)을 발행하며, 사업자 상태(휴·폐업 등)가 변경되면 지체 없이 갑에게 통지한다.</p>
+    <p>③ 갑은 제1항 및 제2항에 따라 제출받은 개인정보(주민등록번호 포함)를 세무 신고와 정산금 지급 목적 외에는 사용하지 아니하며, 안전하게 관리하고 법정 보존기간(5년)이 지난 후 지체 없이 파기한다. 을은 하단 동의란에 동의 여부를 표시한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제9조</span><h4>콘텐츠 권리 및 비밀유지</h4></div>
+    <p>① 을이 제작한 콘텐츠의 저작권은 을에게 귀속된다. 갑은 해당 콘텐츠를 제휴 홍보 목적으로 소개·링크·인용할 수 있으며, 을의 동의 없이 수정하거나 제3자에게 재배포하지 않는다.</p>
+    <p>② 제품의 디자인·상표·해설서 등에 관한 권리는 갑 또는 정당한 권리자에게 귀속된다. 정상적인 리딩·소개 목적의 일부 노출은 자유로우나, 갑의 사전 동의 없이 해설서 전체 또는 상당 부분을 복제·스캔·배포하거나 별도 디지털 콘텐츠로 제작해 판매할 수 없다.</p>
+    <p>③ 양 당사자는 본 계약의 내용과 제휴 과정에서 알게 된 상대방의 비공개 정보를 상대방의 동의 없이 제3자에게 공개하지 않는다. 다만 법령에 따라 공개가 요구되는 경우는 예외로 한다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제10조</span><h4>계약 기간 및 해지</h4></div>
+    <p>① 본 계약은 체결일부터 효력을 가지며, 어느 일방이 상대방에게 이메일·메시지 등으로 해지 의사를 통지하면 해지된다. 다만 해지 전에 발생한 수수료 지급 의무는 해지 후에도 유효하며, 파트너 코드는 해지일부터 비활성화한다. 해지일 이전에 주문한 건으로서 해지일로부터 3개월 이내에 구매확정된 코드 주문은 본 계약의 정산 기준을 적용하며, 파트너 전용 정산 페이지는 해지일로부터 3개월간 유지한다.</p>
+    <p>② 어느 일방은 상대방이 본 계약상 의무를 위반하고 시정을 요청받은 날부터 7일 이내에 이를 시정하지 않은 경우 본 계약을 해지할 수 있다. 갑은 을이 제품을 사실과 다르게 소개하거나 허위·과장 표시를 하거나 법령·플랫폼 정책을 중대하게 위반한 경우 즉시 해지할 수 있다.</p>
+</article>
+  <article class="contract-article">
+    <div class="contract-article-head"><span class="article-num">제11조</span><h4>기타</h4></div>
+    <p>① 본 계약에 정하지 않은 사항은 양 당사자의 합의 또는 관련 법령에 따른다.</p>
+    <p>② 양 당사자는 본 계약에 따른 통지를 이메일·카카오톡·DM 등 상대방이 확인한 전자적 방법으로 할 수 있으며, 전자문서 형태의 서명(서명 이미지·전자 서명 포함)은 본 계약의 서명으로 본다.</p>
+    <p>③ 본 계약의 분쟁에는 대한민국 법률을 적용하며, 양 당사자는 갑의 사업장 소재지 관할 법원을 제1심 관할 법원으로 한다.</p>
+    <p>④ 본 계약의 체결을 증명하기 위하여 계약서 2부를 작성하여 양 당사자가 서명 또는 날인하고 각 1부씩 보관한다. 전자문서로 체결하는 경우 각자 전자파일을 보관한다.</p>
+</article>
+          <p class="contract-tail-note">※ 본 계약서는 서명 또는 날인 후 PDF 형식으로 회신한다.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>🔐 개인정보 수집·이용 동의 안내</h3>
+          <p class="table-note" style="margin-top:-6px;">계약서 하단에 포함된 표준 동의 안내입니다. 실제 동의 여부는 계약서에 체크·서명하여 제출해 주세요. (본 페이지에는 어떠한 개인정보도 입력하거나 저장하지 않습니다.)</p>
+          <div class="consent-grid">
+            <div class="consent-row"><div class="k">수집·이용 목적</div><div class="v">원천세 신고, 지급명세서 제출 및 정산금 지급</div></div>
+            <div class="consent-row"><div class="k">수집하는 개인정보 항목</div><div class="v">성명, 정산 계좌 정보, 주민등록번호(세법상 원천징수 신고에 필요한 경우에 한하여 수집)</div></div>
+            <div class="consent-row"><div class="k">보유 및 이용 기간</div><div class="v">관련 법령이 정한 보존기간(5년) 경과 후 지체 없이 파기</div></div>
+            <div class="consent-row"><div class="k">동의 거부 권리 및 거부 시 불이익</div><div class="v">동의를 거부할 권리가 있으나, 거부 시 정산금 지급 및 세무 처리가 제한될 수 있음</div></div>
+          </div>
+          <div class="consent-checks" aria-hidden="true"><span>□ 동의함</span><span>□ 동의하지 않음</span></div>
+        </div>
+
+        <div class="table-card">
+          <h3>📮 계약과 함께 보내주실 것</h3>
+          <ul class="doc-list">
+            <li class="doc-item"><span class="doc-num">1</span><span><strong>서명 또는 날인한 계약서(PDF)</strong><br>계약서를 서명·날인한 뒤 PDF 형식으로 회신해 주세요.</span></li>
+            <li class="doc-item"><span class="doc-num">2</span><span><strong>정산 계좌 통장사본</strong><br>수수료를 이체받으실 계좌의 통장사본</span></li>
+            <li class="doc-item"><span class="doc-num">3</span><span><strong>개인(비사업자): 성명·주민등록번호 / 사업자: 사업자등록증 사본</strong><br>개인은 3.3%(소득세 3% + 지방소득세 0.3%) 원천징수 후 지급되며, 사업자는 세금계산서 또는 현금영수증(지출증빙)을 발행해 주세요.</span></li>
+          </ul>
+          <p class="table-note" style="margin:12px 0 0;">제출받은 개인정보(주민등록번호 포함)는 세무 신고와 정산금 지급 목적 외에는 사용하지 않으며, 안전하게 관리하고 법정 보존기간(5년)이 지난 후 지체 없이 파기합니다.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>📋 홍보 문구·링크 원클릭 복사</h3>
+          <p class="table-note" style="margin-top:-6px;">영상 설명란·고정댓글에 그대로 붙여 넣어 활용해 주세요. (공정위 지침에 따른 경제적 이해관계 표시 포함)</p>
+
+          <div class="copy-box">
+            <div class="copy-label">공정위 협찬 표기 예시 문구</div>
+            <div class="copy-row">
+              <div class="copy-text" id="copyDisclosureText">본 영상은 묘월당으로부터 《신라의 속삭임》을 무상 제공받아 제작되었으며, 판매 발생 시 수수료를 지급받습니다.</div>
+              <button type="button" class="btn-copy" data-copy-key="disclosure" data-default-label="📋 복사"><span class="btn-copy-label">📋 복사</span></button>
+            </div>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-label">자사몰 구매 링크</div>
+            <div class="copy-row">
+              <div class="copy-text mono" id="copyShopLinkText">https://www.myowoldang.com/shop_view/?idx=36</div>
+              <button type="button" class="btn-copy" data-copy-key="shopLink" data-default-label="📋 복사"><span class="btn-copy-label">📋 복사</span></button>
+            </div>
+          </div>
+        </div>
+
+        <p class="contract-footnote">본 페이지의 계약서 본문은 2026년 12월 최종본 기준입니다. 실제 서명·날인은 첨부된 PDF 원본으로 진행해 주세요.</p>
       </div>
     </div>
 
@@ -736,6 +1294,13 @@
       document.getElementById("tableNote").innerText =
         `주문별 정산금액은 누적 세트 구간(1~${threshold}세트 세트당 ${fmt(rateStandard)}원 / ${threshold + 1}세트째부터 세트당 ${fmt(rateVip)}원)으로 계산되며, 금액이 직접 지정된 주문은 그 금액을 우선합니다. 상태가 '지급완료'인 주문은 미지급액에서 제외됩니다. 2세트 이상 주문은 상품명 옆에 수량이 표시됩니다.`;
 
+      trendContext = { settlement, partnerOrders };
+      if (window.location.hash === "#contract") {
+        activateTab("contract", { updateHash: false });
+      } else {
+        activateTab("settlement", { updateHash: false });
+      }
+
       const tbody = document.getElementById("orderTableBody");
       tbody.innerHTML = "";
       if (partnerOrders.length === 0) {
@@ -770,6 +1335,469 @@
         `<span>기지급 완료 <strong>${fmt(settlement.paidAmount)}원</strong></span>` +
         `<span>누적 정산 총액 <strong>${fmt(settlement.totalSettledAmount)}원</strong></span>`;
     }
+
+    // =========================================================
+    // 탭 전환 (정산 현황 / 계약서)
+    // =========================================================
+    function activateTab(tab, opts) {
+      opts = opts || {};
+      const isContract = tab === "contract";
+      document.querySelectorAll(".dash-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.tabIndex = active ? 0 : -1;
+      });
+      const settlementPanel = document.getElementById("panelSettlement");
+      const contractPanel = document.getElementById("panelContract");
+      if (settlementPanel) settlementPanel.hidden = isContract;
+      if (contractPanel) contractPanel.hidden = !isContract;
+      if (!isContract && trendContext) renderTrendChart();
+      if (opts.updateHash) {
+        const url = new URL(window.location.href);
+        url.hash = isContract ? "contract" : "";
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    }
+
+    // =========================================================
+    // 일별 / 월별 판매 추이 그래프 (외부 라이브러리 없는 순수 SVG)
+    // - 세트수/금액은 calculatePartnerSettlement()의 settlement.details를 그대로 재사용한다.
+    // =========================================================
+    const trendState = { period: "daily", metric: "sets" };
+    let trendContext = null;
+    let pinnedTrendIndex = null;
+    let trendResizeTimer = null;
+    const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function parseDayKey(key) {
+      const parts = String(key).split("-").map(Number);
+      return new Date(Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1));
+    }
+
+    function dayKeyOf(dt) {
+      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+    }
+
+    function monthKeyOf(dt) {
+      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}`;
+    }
+
+    function buildTrendSeries(partnerOrders, settlement, period) {
+      const chrono = sortOrdersByDate(partnerOrders, true);
+      const buckets = new Map();
+      chrono.forEach(o => {
+        const d = settlement.details.get(o);
+        if (!d) return;
+        const dateStr = String(o.date || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
+        const key = period === "daily" ? dateStr : dateStr.slice(0, 7);
+        if (!buckets.has(key)) buckets.set(key, { key, sets: 0, amount: 0, orderCount: 0 });
+        const b = buckets.get(key);
+        b.sets += d.qty;
+        b.amount += d.amount;
+        b.orderCount += 1;
+      });
+      const keys = Array.from(buckets.keys()).sort();
+      if (!keys.length) return [];
+
+      let fullKeys = keys;
+      const firstKey = keys[0];
+      const lastKey = keys[keys.length - 1];
+      if (period === "daily") {
+        const start = parseDayKey(firstKey);
+        const end = parseDayKey(lastKey);
+        const span = Math.round((end.getTime() - start.getTime()) / 86400000) + 1;
+        if (span > 1 && span <= 62) {
+          fullKeys = [];
+          for (let i = 0; i < span; i++) {
+            fullKeys.push(dayKeyOf(new Date(start.getTime() + i * 86400000)));
+          }
+        }
+      } else {
+        const s = firstKey.split("-").map(Number);
+        const e = lastKey.split("-").map(Number);
+        const span = (e[0] - s[0]) * 12 + (e[1] - s[1]) + 1;
+        if (span > 1 && span <= 24) {
+          fullKeys = [];
+          for (let i = 0; i < span; i++) {
+            fullKeys.push(monthKeyOf(new Date(Date.UTC(s[0], s[1] - 1 + i, 1))));
+          }
+        }
+      }
+
+      let cumSets = 0;
+      let cumAmount = 0;
+      return fullKeys.map(key => {
+        const b = buckets.get(key) || { key, sets: 0, amount: 0, orderCount: 0 };
+        cumSets += b.sets;
+        cumAmount += b.amount;
+        return { key, sets: b.sets, amount: b.amount, orderCount: b.orderCount, cumSets, cumAmount };
+      });
+    }
+
+    function trimDecimal(v) {
+      return (Math.round(v * 10) / 10).toString().replace(/\.0$/, "");
+    }
+
+    function fmtCompactWon(v) {
+      const n = Number(v) || 0;
+      if (n === 0) return "0";
+      const a = Math.abs(n);
+      if (a >= 10000) return trimDecimal(n / 10000) + "만";
+      if (a >= 1000) return trimDecimal(n / 1000) + "천";
+      return Math.round(n).toLocaleString();
+    }
+
+    function niceAxis(maxValue, opts) {
+      opts = opts || {};
+      const divisions = opts.divisions || 4;
+      const m = Math.max(Number(maxValue) || 0, opts.minMax || 1);
+      const rawStep = m / divisions;
+      const pow = Math.pow(10, Math.floor(Math.log10(rawStep)));
+      const candidates = [1, 2, 2.5, 5, 10].map(x => x * pow);
+      let step = candidates.find(s => s >= rawStep - 1e-9) || candidates[candidates.length - 1];
+      if (opts.integer) step = Math.max(1, Math.ceil(step - 1e-9));
+      const max = Math.ceil(m / step - 1e-9) * step;
+      const ticks = [];
+      for (let v = 0; v <= max + 1e-9; v += step) ticks.push(Math.round(v * 1000) / 1000);
+      return { max, step, ticks };
+    }
+
+    function trendRangeLabel(series, period) {
+      if (!series.length) return "";
+      const first = series[0].key;
+      const last = series[series.length - 1].key;
+      if (period === "daily") {
+        if (first === last) return `${first.slice(0, 4)}.${first.slice(5, 7)}.${first.slice(8, 10)}`;
+        if (first.slice(0, 7) === last.slice(0, 7)) {
+          return `${first.slice(0, 4)}.${first.slice(5, 7)}.${first.slice(8, 10)} ~ ${last.slice(8, 10)}`;
+        }
+        return `${first.slice(0, 4)}.${first.slice(5, 7)}.${first.slice(8, 10)} ~ ${last.slice(0, 4)}.${last.slice(5, 7)}.${last.slice(8, 10)}`;
+      }
+      if (first === last) return `${first.slice(0, 4)}.${first.slice(5, 7)}`;
+      return `${first.slice(0, 4)}.${first.slice(5, 7)} ~ ${last.slice(0, 4)}.${last.slice(5, 7)}`;
+    }
+
+    function trendXLabel(key, period, series) {
+      if (period === "daily") {
+        const sameMonth = series[0].key.slice(0, 7) === series[series.length - 1].key.slice(0, 7);
+        return sameMonth ? key.slice(8, 10) : `${key.slice(5, 7)}.${key.slice(8, 10)}`;
+      }
+      const sameYear = series[0].key.slice(0, 4) === series[series.length - 1].key.slice(0, 4);
+      const m = String(Number(key.slice(5, 7)));
+      return sameYear ? `${m}월` : `${key.slice(2, 4)}.${key.slice(5, 7)}`;
+    }
+
+    function hideTrendTooltip() {
+      const tt = document.getElementById("chartTooltip");
+      if (tt) tt.classList.remove("show");
+      document.querySelectorAll("#trendChart .chart-col.is-active").forEach(g => g.classList.remove("is-active"));
+    }
+
+    function renderTrendChart() {
+      const wrap = document.getElementById("chartWrap");
+      const svg = document.getElementById("trendChart");
+      const legend = document.getElementById("chartLegend");
+      const summary = document.getElementById("trendSummary");
+      const foot = document.getElementById("chartFoot");
+      const controls = document.getElementById("chartControls");
+      const empty = document.getElementById("chartEmpty");
+      const tooltip = document.getElementById("chartTooltip");
+      if (!wrap || !svg || !trendContext) return;
+
+      hideTrendTooltip();
+      pinnedTrendIndex = null;
+
+      const settlement = trendContext.settlement;
+      const partnerOrders = trendContext.partnerOrders;
+      const threshold = settlement.threshold;
+      const rateStandard = settlement.rateStandard;
+      const rateVip = settlement.rateVip;
+      const fmt = n => Number(n).toLocaleString();
+      const period = trendState.period;
+      const metric = trendState.metric;
+      const series = partnerOrders.length ? buildTrendSeries(partnerOrders, settlement, period) : [];
+
+      if (!series.length) {
+        controls.style.display = "none";
+        legend.style.display = "none";
+        wrap.style.display = "none";
+        foot.style.display = "none";
+        empty.hidden = false;
+        summary.innerText = "아직 판매 내역이 없습니다";
+        const pill = document.getElementById("emptyGoalPill");
+        if (pill) pill.innerText = `🎯 VIP 목표: 누적 ${threshold}세트 돌파 → ${threshold + 1}세트째부터 세트당 ${fmt(rateVip)}원`;
+        return;
+      }
+
+      controls.style.display = "";
+      legend.style.display = "";
+      wrap.style.display = "";
+      foot.style.display = "";
+      empty.hidden = true;
+
+      const periodLabel = period === "daily" ? "일별" : "월별";
+      summary.innerText = `${trendRangeLabel(series, period)} · 누적 ${fmt(settlement.totalSets)}세트 · 누적 정산 수익 ${fmt(settlement.totalSettledAmount)}원`;
+
+      if (metric === "sets") {
+        legend.innerHTML =
+          `<span class="legend-item"><i class="legend-swatch"></i>${periodLabel} 판매 세트수 (막대)</span>` +
+          `<span class="legend-item"><i class="legend-line"></i>누적 세트수 (선)</span>` +
+          `<span class="legend-item"><i class="legend-dash"></i>VIP ${threshold}세트 기준선 (${threshold + 1}세트째부터 세트당 ${fmt(rateVip)}원)</span>`;
+      } else {
+        legend.innerHTML =
+          `<span class="legend-item"><i class="legend-swatch"></i>${periodLabel} 정산 수익 (막대)</span>` +
+          `<span class="legend-item"><i class="legend-line"></i>누적 정산 수익 (선)</span>` +
+          `<span class="legend-item"><i class="legend-dash"></i>정산 로직: ${threshold}세트까지 ${fmt(rateStandard)}원 / ${threshold + 1}세트째부터 ${fmt(rateVip)}원</span>`;
+      }
+      foot.innerText = `막대를 누르거나 마우스를 올리면 ${period === "daily" ? "그날" : "그달"}의 판매·정산 상세가 표시됩니다. 금액은 상세 판매 내역과 동일한 정산 로직(지정 금액 우선, 경계 주문은 구간 분할)으로 계산됩니다.`;
+
+      const W = Math.max(250, Math.floor(wrap.clientWidth || 318));
+      const H = 252;
+      const M = { top: 30, right: 16, bottom: 34, left: 42 };
+      const plotW = W - M.left - M.right;
+      const plotH = H - M.top - M.bottom;
+      const n = series.length;
+      const slotW = plotW / n;
+
+      // 막대(기간별)와 선(누적)이 같은 단위이므로 하나의 공통 축을 사용한다.
+      // 세트수 모드에서는 VIP 기준선(20세트)까지 항상 y축 범위에 포함된다.
+      const leftVals = series.map(b => metric === "sets" ? b.sets : b.amount);
+      const cumVals = series.map(b => metric === "sets" ? b.cumSets : b.cumAmount);
+      const axisMaxSource = metric === "sets"
+        ? Math.max(Math.max.apply(null, leftVals), settlement.totalSets, threshold, 5) * 1.08
+        : Math.max(Math.max.apply(null, leftVals), settlement.totalSettledAmount, 1000) * 1.08;
+      const axis = niceAxis(axisMaxSource, {
+        integer: metric === "sets",
+        divisions: metric === "sets" ? 5 : 4,
+        minMax: metric === "sets" ? 5 : 1000
+      });
+      const yAxis = v => M.top + plotH - (v / axis.max) * plotH;
+      const baseY = M.top + plotH;
+      const barW = Math.max(4, Math.min(30, slotW * 0.54));
+      const labelFont = slotW < 20 ? 8 : 9.5;
+
+      const parts = [];
+      parts.push(`<defs><linearGradient id="trendBarGrad" x1="0" y1="1" x2="0" y2="0">` +
+        `<stop offset="0%" stop-color="var(--navy)" stop-opacity="0.55"></stop>` +
+        `<stop offset="100%" stop-color="var(--navy)" stop-opacity="0.95"></stop>` +
+        `</linearGradient></defs>`);
+
+      parts.push(`<text x="${M.left}" y="16" class="chart-axis-caption">${metric === "sets" ? "단위: 세트 (막대 = 기간별 · 선 = 누적)" : "단위: 원 (막대 = 기간별 · 선 = 누적)"}</text>`);
+
+      axis.ticks.forEach(t => {
+        const y = yAxis(t);
+        parts.push(`<line x1="${M.left}" y1="${y.toFixed(2)}" x2="${W - M.right}" y2="${y.toFixed(2)}" class="chart-grid"></line>`);
+        parts.push(`<text x="${M.left - 6}" y="${(y + 3.2).toFixed(2)}" text-anchor="end" class="chart-axis-text">${metric === "sets" ? fmt(t) : fmtCompactWon(t)}</text>`);
+      });
+      parts.push(`<line x1="${M.left}" y1="${baseY}" x2="${W - M.right}" y2="${baseY}" class="chart-baseline"></line>`);
+
+      if (metric === "sets") {
+        const vipY = yAxis(threshold);
+        parts.push(`<line x1="${M.left}" y1="${vipY.toFixed(2)}" x2="${W - M.right}" y2="${vipY.toFixed(2)}" class="chart-vip-line"></line>`);
+        const vipLabelY = vipY - 5 < M.top + 4 ? vipY + 11 : vipY - 5;
+        parts.push(`<text x="${W - M.right - 2}" y="${vipLabelY.toFixed(2)}" text-anchor="end" class="chart-vip-label">VIP ${threshold}세트</text>`);
+      }
+
+      const maxLabels = Math.max(1, Math.floor(plotW / 30));
+      const stride = Math.max(1, Math.ceil(n / maxLabels));
+      const xLabelIdx = new Set();
+      for (let i = 0; i < n; i += stride) xLabelIdx.add(i);
+      xLabelIdx.add(n - 1);
+
+      const centers = [];
+      series.forEach((b, i) => {
+        const cx = M.left + slotW * (i + 0.5);
+        centers.push(cx);
+        const val = leftVals[i];
+        const y = yAxis(val);
+        const h = Math.max(0, baseY - y);
+        parts.push(`<g class="chart-col" data-idx="${i}">`);
+        if (val > 0) {
+          parts.push(`<rect class="chart-bar" x="${(cx - barW / 2).toFixed(2)}" y="${y.toFixed(2)}" width="${barW.toFixed(2)}" height="${h.toFixed(2)}" rx="${Math.min(5, barW / 2).toFixed(2)}" fill="url(#trendBarGrad)"></rect>`);
+          const labelText = metric === "sets" ? fmt(val) : fmtCompactWon(val);
+          parts.push(`<text class="chart-bar-label" x="${cx.toFixed(2)}" y="${(y - 5).toFixed(2)}" text-anchor="middle" style="font-size:${labelFont}px">${labelText}</text>`);
+        }
+        parts.push(`<rect class="chart-hit" data-idx="${i}" x="${(M.left + slotW * i).toFixed(2)}" y="${M.top}" width="${slotW.toFixed(2)}" height="${plotH}" fill="transparent"></rect>`);
+        parts.push(`</g>`);
+        if (xLabelIdx.has(i)) {
+          parts.push(`<text class="chart-x-label" x="${cx.toFixed(2)}" y="${(baseY + 18).toFixed(2)}" text-anchor="middle">${trendXLabel(b.key, period, series)}</text>`);
+        }
+      });
+
+      const linePath = series.map((b, i) => `${i === 0 ? "M" : "L"}${centers[i].toFixed(2)} ${yAxis(cumVals[i]).toFixed(2)}`).join(" ");
+      parts.push(`<path class="chart-line" d="${linePath}" pointer-events="none"></path>`);
+      series.forEach((b, i) => {
+        parts.push(`<circle class="chart-line-dot" cx="${centers[i].toFixed(2)}" cy="${yAxis(cumVals[i]).toFixed(2)}" r="${n > 16 ? 2.2 : 3}" pointer-events="none"></circle>`);
+      });
+
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("width", W);
+      svg.setAttribute("height", H);
+      svg.innerHTML = parts.join("");
+
+      const showFor = (idx) => {
+        const b = series[idx];
+        if (!b) return;
+        let title;
+        if (period === "daily") {
+          const dt = parseDayKey(b.key);
+          title = `${b.key.slice(0, 4)}.${b.key.slice(5, 7)}.${b.key.slice(8, 10)} (${WEEKDAYS_KO[dt.getUTCDay()]})`;
+        } else {
+          title = `${b.key.slice(0, 4)}년 ${Number(b.key.slice(5, 7))}월`;
+        }
+        const remain = Math.max(0, threshold - b.cumSets);
+        const vipNote = b.cumSets >= threshold
+          ? `VIP 구간 진입 · ${threshold + 1}세트째부터 세트당 ${fmt(rateVip)}원 적용`
+          : `VIP ${threshold}세트까지 ${remain}세트 남음`;
+        tooltip.innerHTML =
+          `<div class="tt-title">${title}</div>` +
+          `<div class="tt-row"><span>판매</span><strong>${fmt(b.sets)}세트</strong></div>` +
+          `<div class="tt-row"><span>정산 수익</span><strong>${fmt(b.amount)}원</strong></div>` +
+          `<div class="tt-row"><span>누적</span><strong>${fmt(b.cumSets)}세트 · ${fmt(b.cumAmount)}원</strong></div>` +
+          `<div class="tt-note">${vipNote}</div>`;
+        tooltip.classList.add("show");
+        const tipW = tooltip.offsetWidth;
+        const tipH = tooltip.offsetHeight;
+        const cx = centers[idx];
+        const left = Math.min(Math.max(cx, tipW / 2 + 4), W - tipW / 2 - 4);
+        const barTop = yAxis(leftVals[idx]);
+        let top;
+        let transform;
+        if (barTop - tipH - 10 >= 2) {
+          top = barTop - 10;
+          transform = "translate(-50%, -100%)";
+        } else {
+          top = Math.max(2, Math.min(barTop + 14, H - tipH - 4));
+          transform = "translate(-50%, 0)";
+        }
+        tooltip.style.left = left.toFixed(1) + "px";
+        tooltip.style.top = top.toFixed(1) + "px";
+        tooltip.style.transform = transform;
+        svg.querySelectorAll(".chart-col").forEach(g => g.classList.toggle("is-active", Number(g.dataset.idx) === idx));
+      };
+
+      svg.querySelectorAll(".chart-hit").forEach(hit => {
+        const idx = Number(hit.dataset.idx);
+        hit.addEventListener("mouseenter", () => showFor(idx));
+        hit.addEventListener("mouseleave", () => {
+          if (pinnedTrendIndex === null) hideTrendTooltip();
+        });
+        hit.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (pinnedTrendIndex === idx) {
+            pinnedTrendIndex = null;
+            hideTrendTooltip();
+          } else {
+            pinnedTrendIndex = idx;
+            showFor(idx);
+          }
+        });
+      });
+    }
+
+    function syncTrendControls() {
+      document.querySelectorAll(".seg-btn[data-period]").forEach(btn => {
+        const on = btn.dataset.period === trendState.period;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll(".seg-btn[data-metric]").forEach(btn => {
+        const on = btn.dataset.metric === trendState.metric;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    // =========================================================
+    // 계약서 탭 원클릭 복사
+    // =========================================================
+    const COPY_TEXTS = {
+      disclosure: "본 영상은 묘월당으로부터 《신라의 속삭임》을 무상 제공받아 제작되었으며, 판매 발생 시 수수료를 지급받습니다.",
+      shopLink: "https://www.myowoldang.com/shop_view/?idx=36"
+    };
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.left = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    document.querySelectorAll(".seg-btn[data-period]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        trendState.period = btn.dataset.period;
+        syncTrendControls();
+        renderTrendChart();
+      });
+    });
+    document.querySelectorAll(".seg-btn[data-metric]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        trendState.metric = btn.dataset.metric;
+        syncTrendControls();
+        renderTrendChart();
+      });
+    });
+    document.querySelectorAll(".dash-tab").forEach(btn => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab, { updateHash: true }));
+    });
+    window.addEventListener("hashchange", () => {
+      const target = window.location.hash === "#contract" ? "contract" : "settlement";
+      activateTab(target, { updateHash: false });
+    });
+    window.addEventListener("resize", () => {
+      if (!trendContext) return;
+      clearTimeout(trendResizeTimer);
+      trendResizeTimer = setTimeout(() => {
+        const panel = document.getElementById("panelSettlement");
+        if (panel && !panel.hidden) renderTrendChart();
+      }, 120);
+    });
+    document.addEventListener("click", (e) => {
+      if (pinnedTrendIndex === null) return;
+      if (e.target && e.target.closest && e.target.closest(".chart-hit")) return;
+      pinnedTrendIndex = null;
+      hideTrendTooltip();
+    });
+    document.querySelectorAll(".btn-copy").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const key = btn.dataset.copyKey;
+        const text = COPY_TEXTS[key] || "";
+        const label = btn.querySelector(".btn-copy-label");
+        const defaultLabel = btn.dataset.defaultLabel || "복사";
+        const ok = await copyToClipboard(text);
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn.classList.toggle("copied", ok);
+        if (label) label.innerText = ok ? "✓ 복사됨" : "복사 실패";
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          if (label) label.innerText = defaultLabel;
+        }, 1800);
+      });
+    });
 
     document.getElementById("btnLogin").addEventListener("click", () => {
       const val = document.getElementById("accessCodeInput").value.trim();
