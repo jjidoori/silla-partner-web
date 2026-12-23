@@ -26,6 +26,7 @@
 ## 2. 파일 구성
 - `index.html`: 프론트엔드 전체 UI 및 SheetJS 엑셀 파서 내장 (단일 파일로 완전 동작)
 - `contract/silla_partner_contract.pdf`: 계약서 탭에서 내려받는 최종 계약서 PDF (2026-12 최종본, 다운로드 파일명 `신라의_속삭임_파트너_제휴계약서.pdf`)
+- `contract/silla_partner_contract_dana.pdf`: 해외(Etsy) 파트너 `DANATAROT`(다나타로) 전용 계약서 PDF (다운로드 파일명 `신라의_속삭임_파트너_제휴계약서_해외_DANATAROT.pdf`)
 - `data.json`: 파트너 정보 및 주문 누적 원장 데이터
 - `update_orders.py`: 파이썬으로 엑셀을 읽어 `data.json`을 직접 갱신하는 보조 스크립트
 

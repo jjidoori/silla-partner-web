@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 20:51 KST",
+  "updatedAt": "2026-12-23 09:20 KST",
   "partners": [
     {
       "id": "p1",
@@ -322,6 +322,32 @@
       "rateStandard": 3000,
       "rateVip": 5000,
       "vipThreshold": 20
+    },
+    {
+      "id": "p24",
+      "name": "다나타로",
+      "code": "DANATAROT",
+      "keywords": [
+        "DANATAROT",
+        "danatarot",
+        "다나타로",
+        "다나",
+        "DANA"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20,
+      "isOverseas": true,
+      "platform": "Etsy",
+      "discountCode": "DANATAROT",
+      "discountRate": 5,
+      "storeUrl": "https://www.etsy.com/listing/4645260828/whispers-of-silla-oracle-card-57-card",
+      "contractPdf": "contract/silla_partner_contract_dana.pdf",
+      "benefits": [
+        "타로부적 배경화면 3종",
+        "아크릴 책갈피",
+        "5% 할인 (DANATAROT)"
+      ]
     }
   ],
   "orders": [
