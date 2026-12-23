@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 09:20 KST",
+  "updatedAt": "2026-12-23 13:10 KST",
   "partners": [
     {
       "id": "p1",
@@ -348,6 +348,19 @@
         "아크릴 책갈피",
         "5% 할인 (DANATAROT)"
       ]
+    },
+    {
+      "id": "p25",
+      "name": "참신타로",
+      "code": "CHAMSIN",
+      "keywords": [
+        "참신타로",
+        "chamsin",
+        "CHAMSIN"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
     }
   ],
   "orders": [
