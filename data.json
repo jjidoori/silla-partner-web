@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 13:10 KST",
+  "updatedAt": "2026-12-23 16:03 KST",
   "partners": [
     {
       "id": "p1",
@@ -357,6 +357,20 @@
         "참신타로",
         "chamsin",
         "CHAMSIN"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p26",
+      "name": "타로하늬",
+      "code": "HANEE",
+      "keywords": [
+        "타로하늬",
+        "하늬",
+        "hanee",
+        "HANEE"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
