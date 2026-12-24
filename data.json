@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 20:12 KST",
+  "updatedAt": "2026-12-24 20:58 KST",
   "partners": [
     {
       "id": "p1",
@@ -385,6 +385,20 @@
         "문잉크",
         "moonink",
         "MOONINK"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p28",
+      "name": "차는달타로",
+      "code": "CHANEUNDAL",
+      "keywords": [
+        "차는달타로",
+        "차는달",
+        "chaneundal",
+        "CHANEUNDAL"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
