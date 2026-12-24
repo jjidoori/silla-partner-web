@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 16:03 KST",
+  "updatedAt": "2026-12-24 20:12 KST",
   "partners": [
     {
       "id": "p1",
@@ -371,6 +371,20 @@
         "하늬",
         "hanee",
         "HANEE"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p27",
+      "name": "문잉크타로",
+      "code": "MOONINK",
+      "keywords": [
+        "문잉크타로",
+        "문잉크",
+        "moonink",
+        "MOONINK"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
