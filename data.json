@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 20:58 KST",
+  "updatedAt": "2026-12-26 15:56 KST",
   "partners": [
     {
       "id": "p1",
@@ -399,6 +399,20 @@
         "차는달",
         "chaneundal",
         "CHANEUNDAL"
+      ],
+      "rateStandard": 3000,
+      "rateVip": 5000,
+      "vipThreshold": 20
+    },
+    {
+      "id": "p29",
+      "name": "김기량",
+      "code": "ONGA8001",
+      "keywords": [
+        "김기량",
+        "온가상담소",
+        "ONGA8001",
+        "onga8001"
       ],
       "rateStandard": 3000,
       "rateVip": 5000,
